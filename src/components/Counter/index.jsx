@@ -1,19 +1,26 @@
 import './index.css'
+import {useState} from 'react'
 
 const Counter = () => {
+  const [count, setCount] = useState(0)
+
   const onIncrement = () => {
-    console.log('Hello World!!')
+    setCount(count + 1)
+  }
+
+  const onDecrement = () => {
+    setCount(prevState => prevState - 1)
   }
   return (
     <div className="container">
       <h1 className="heading">Counter</h1>
-      <p className="count">0</p>
+      <p className="count">{count}</p>
 
       <div>
         <button onClick={onIncrement} type="button" className="button">
           Increase
         </button>
-        <button type="button" className="button">
+        <button onClick={onDecrement} type="button" className="button">
           Decrease
         </button>
       </div>
